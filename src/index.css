@@ -1,0 +1,106 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+html, body {
+  overscroll-behavior: none;
+  scroll-behavior: smooth;
+}
+:root {
+          --primary: #B4FF3B;
+          --pale-green: #F4FFF0;
+          --dark-accent: #2D6A4F;
+          --brown-accent: #7F5539;
+          --light-contrast: #D8F3DC;
+        }
+        
+        .bg-primary { background-color: var(--primary); }
+        .bg-pale-green { background-color: var(--pale-green); }
+        .bg-dark-accent { background-color: var(--dark-accent); }
+        .bg-brown-accent { background-color: var(--brown-accent); }
+        .bg-light-contrast { background-color: var(--light-contrast); }
+        
+        .text-primary { color: var(--primary); }
+        .text-pale-green { color: var(--pale-green); }
+        .text-dark-accent { color: var(--dark-accent); }
+        .text-brown-accent { color: var(--brown-accent); }
+        .text-light-contrast { color: var(--light-contrast); }
+        
+        .border-primary { border-color: var(--primary); }
+
+  /* Hide scrollbar for Chrome, Safari and Edge */
+::-webkit-scrollbar {
+  width: 0px;
+  background: transparent; 
+}
+
+/* Hide scrollbar for Firefox */
+html {
+  scrollbar-width: none;
+}
+
+/* Hide scrollbar for IE and old Edge */
+body {
+  -ms-overflow-style: none;
+}
+
+/* 
+Navbar Animations */
+ .slide-in-right {
+          animation: slideInRight 0.3s ease-out forwards;
+        }
+
+        .slide-out-right {
+          animation: slideOutRight 0.3s ease-out forwards;
+        }
+
+        @keyframes slideInRight {
+          from {
+            transform: translateX(100%);
+            opacity: 0;
+          }
+          to {
+            transform: translateX(0);
+            opacity: 1;
+          }
+        }
+
+        @keyframes slideOutRight {
+          from {
+            transform: translateX(0);
+            opacity: 1;
+          }
+          to {
+            transform: translateX(100%);
+            opacity: 0;
+          }
+        }
+
+/* LEAF FLOW ANIMATIONS */
+/* Gentle floating leaf animation */
+@keyframes leafFlow {
+  0%   { transform: translateY(0) rotate(0deg); }
+  25%  { transform: translateY(-6px) rotate(-3deg); }
+  50%  { transform: translateY(-10px) rotate(3deg); }
+  75%  { transform: translateY(-8px) rotate(-2deg); }
+  100% { transform: translateY(0) rotate(0deg); }
+}
+
+/* Stronger animation on hover (wind effect) */
+@keyframes leafHover {
+  0%   { transform: translateY(0) rotate(0deg); }
+  50%  { transform: translateY(-14px) rotate(6deg); }
+  100% { transform: translateY(-4px) rotate(-6deg); }
+}
+
+/* Utility classes */
+.leaf-flow {
+  animation: leafFlow 3s ease-in-out infinite;
+  display: inline-block;
+  transform-style: preserve-3d;
+}
+
+.leaf-hover:hover {
+  animation: leafHover 1s ease-in-out forwards;
+}
